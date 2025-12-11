@@ -51,11 +51,13 @@ public class PlayerController : MonoBehaviour
         winTextObject.SetActive(true);
         Destroy(GameObject.FindGameObjectWithTag("Enemy"));
         }
-
+        
+       
+        
     }
     void OnTriggerEnter (Collider other)
     {
-        if (other.gameObject.CompareTag("PickUp")) 
+        if (other.gameObject.CompareTag("PickUp"))
         {
             other.gameObject.SetActive(false);
             count = count + 1;
@@ -74,7 +76,17 @@ public class PlayerController : MonoBehaviour
             winTextObject.gameObject.SetActive(true);
             winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
         }
-    }
+    
+     
 
+        if (collision.gameObject.CompareTag("other enemy"))
+        {
+     // Destroy the current object
+            Destroy(gameObject);
+     // Update the winText to display "You Lose!"
+            winTextObject.gameObject.SetActive(true);
+            winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
+        }
+    }
 
 }
